@@ -17,7 +17,7 @@ async def get_all_tags(
 
 @router.get("/popular", name="tags:get-popular")
 async def get_popular_tags(request: Request, limit: int = 10) -> dict:
-    # Most-used tags first
+    # Most-used tags first, for the tag cloud
     async with request.app.state.pool.acquire() as conn:
         rows = await conn.fetch(
             f"SELECT t.tag, count(*) AS uses FROM articles_to_tags t GROUP BY t.tag ORDER BY uses DESC LIMIT {limit}"
